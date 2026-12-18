@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailFlow - Edit User</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+    <div class="admin-container">
+
+        <h1>Edit User</h1>
+        <p>Update the user's account details.</p>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   value="{{ user.username }}"
+                   required minlength="3">
+
+            <label>Registered Email</label>
+            <input type="email" name="email"
+                   value="{{ user.email or '' }}"
+                   required>
+
+            <label>New Password</label>
+            <input type="password" name="password"
+                   minlength="12"
+                   placeholder="Leave blank to keep current password">
+
+            <label>Role</label>
+            <select name="role">
+                <option value="user"
+                    {% if user.role == 'user' %}selected{% endif %}>
+                    User
+                </option>
+                <option value="admin"
+                    {% if user.role == 'admin' %}selected{% endif %}>
+                    Admin
+                </option>
+            </select>
+
+            <label>
+                <input type="checkbox" name="is_active"
+                       {% if user.is_active %}checked{% endif %}>
+                Active Account
+            </label>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('admin') }}">Back to User Management</a>
+
+    </div>
+
+</body>
+</html>

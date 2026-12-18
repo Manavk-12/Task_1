@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailFlow - Sent Emails</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+.sent-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.sent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.sent-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #1e293b;
+}
+
+.sent-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.back-mailflow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #1e293b;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.back-mailflow-btn:hover {
+    background: #334155;
+    border-color: #475569;
+    transform: translateY(-1px);
+}
+.sent-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.sent-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.sent-table th,
+.sent-table td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.sent-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+}
+
+.sent-table tr:hover td {
+    background: #f8fafc;
+}
+
+.sent-status {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.empty-message {
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .sent-container {
+        margin: 10px auto;
+        padding: 18px;
+    }
+
+    .sent-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sent-header h1 {
+        font-size: 23px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="sent-header">
+    <div>
+        <h1>Sent Emails</h1>
+        <p>View emails sent from your MailFlow account.</p>
+    </div>
+
+    <a href="/" class="back-mailflow-btn">
+    ← Back to MailFlow
+</a>
+</div>
+
+        {% if emails %}
+        <div class="sent-table-wrapper">
+            <table class="sent-table">
+                <thead>
+                    <tr>
+                        <th>Recipient</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Sent At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for email in emails %}
+                    <tr>
+                        <td>{{ email["recipient"] }}</td>
+                        <td>{{ email["subject"] }}</td>
+                        <td class="sent-status">{{ email["status"] }}</td>
+                        <td>{{ email["sent_at"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty-message">
+                No emails sent yet.
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

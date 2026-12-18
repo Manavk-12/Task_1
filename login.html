@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MailFlow</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="logo">✉</div>
+
+            <h1>MailFlow</h1>
+
+            <p class="subtitle">
+                Bulk Email Automation
+            </p>
+
+            <h2>Welcome Back</h2>
+
+            <p class="description">
+                Sign in to access your workspace.
+            </p>
+
+            {% if error %}
+
+                <div class="error-message">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            <form method="POST"
+      action="{{ url_for('login') }}"
+      autocomplete="off">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="off"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Enter your password"
+    autocomplete="new-password"
+    required>
+
+                        <button
+                            type="button"
+                            id="togglePassword">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="forgot-password">
+
+    <a href="{{ url_for('forgot_password') }}">
+        Forgot Password?
+    </a>
+
+    <small>
+       <br> Login using your registered email address.
+    </small>
+
+</div>
+
+                <button type="submit"
+                        class="login-button">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="footer">
+
+                © 2026 MailFlow. All rights reserved.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const password =
+            document.getElementById("password");
+
+            window.addEventListener("pageshow", function () {
+    password.value = "";
+});
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                this.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+
+                this.textContent = "Show";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
